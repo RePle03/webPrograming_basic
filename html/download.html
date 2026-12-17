@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/765e2833ce.js" crossorigin="anonymous"></script>
+    <title>다운로드</title>
+    <style>
+        * {
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+        }
+        Button{
+            cursor: pointer;
+            color:  green;
+        }
+        
+        #container{
+            display: flex;
+            width: 100%; height: 100%;
+            flex-direction: column;
+        }
+        #container #p1{
+            font-size: 2.5vw; color: black;
+            font-weight: bold;
+        }
+        #container #p2{
+            padding-bottom: 5vh;
+            font-size: 1.5vw; color: grey; 
+        }
+        #container fieldset{
+            display: flex;
+            flex-direction: column;
+            border-radius: 7px;
+        }
+        #container fieldset legend{
+            font-size: 2vw;  font-weight: bold;
+            padding: 0 1vw 1vh 1vw;
+            border: 1px solid grey;
+            border-radius: 7px;
+            margin-left: 1vw;
+            margin-bottom: 1vh;
+        } 
+        #container fieldset #span1{
+            display: flex;
+            justify-content: space-between;
+            gap: 0.5vh;
+            padding: 0 1vw 1.5vh 1vw;
+            position: relative;
+        }
+        .fGrow9{
+            flex-grow: 9;
+        }
+        .fGrow1{
+            flex-grow: 1;
+        }
+        .btR{
+            margin-left: auto;
+            width: 10%;
+            padding: 1%
+        }
+        .btBg{
+            background-color: #E9F2B5;
+        }
+        .btNoneBorder{
+            border: none;
+        }
+        #container fieldset #span2{
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 2.5vw;
+            align-items: center;
+        }
+    </style>
+</head>
+<body id="container">
+    <p id="p1">다운로드</p>
+    <p id="p2">원하는 영상의 URL을 입력하세요.</p>
+    <fieldset>
+        <legend>유튜브 링크</legend>
+        
+        <span id="span1">
+            <input type="url" id="videoUrl" class="fGrow9" placeholder="URL 입력">
+            <button class="btR btBg" type="submit">입력</button>
+        </span>
+        <span id="span2">
+            <button class="btNoneBorder" type="reset">갱신</button>
+            <i class="fa-solid fa-clock-rotate-left"></i>
+        </span>
+        
+        
+        
+    </fieldset>
+    
+</body>
+</html>

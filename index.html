@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://kit.fontawesome.com/765e2833ce.js" crossorigin="anonymous"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOA</title>
+
+    <style>
+        * {
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+        }
+        
+        #sidebar{
+            width: 15vw; height: 100vh;
+            border-right:  solid 1px rgba(13, 148, 148, 0.3);
+            background-color: #F8F7F4;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5vw;
+            gap: 1.5vh;
+        }
+        #sidebar #home{
+            font-size: 2.5vw; color: green;
+            text-decoration: none;
+            align-items: left;
+            margin-bottom: 4vh;
+        }
+        #sidebar p{
+            font-size: 1vw; color: grey;
+        }
+        #sidebar a{
+            font-size: 1.5vw; color: grey;
+            text-decoration: none;
+            margin: 1vh 0px;
+        }
+
+        #container{
+            width: 85vw; height: 100vh;
+            display: flex;
+            background-color: #F8F7F4;
+            flex-direction: column;
+            padding: 0 5vh;
+        }
+        #container #topbar{
+            display: flex;
+            width: 100%; height: 8vh;
+            border-bottom: solid 1px rgba(13, 148, 148, 0.3);
+            font-size: 2vh; color: grey;
+            align-items: center;
+        }
+        #container #selectPage{
+            width: 100%; height: 85vh;
+        }
+        #container #selectPage iframe{
+            width: 100%; height: 100%;
+            border: none;
+        }
+        #container #bottombar{
+            display: flex;
+            width: 100%; height: 7vh;
+            border-top: solid 1px rgba(13, 148, 148, 0.3);
+            font-size: 2vh; color: grey;
+            justify-content: space-between;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="sidebar">
+        <a href="/html/download.html" id="home" target>
+            <i class="fa-solid fa-layer-group"></i>
+            Moa
+        </a>
+        <p><b>기능 목록</b></p>
+        <a href="#">
+            <i class="fa-solid fa-download"></i>
+            다운로드
+        </a>
+        <a href="#">
+            <i class="fa-regular fa-file"></i>
+            문서 변환
+        </a>
+        <a href="#">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            작업 기록
+        </a>
+        <a href="#">
+            <i class="fa-solid fa-gear"></i>
+            설정
+        </a>
+    </div>
+    
+    <div id="container">
+        <div id="topbar">
+            페이지명
+        </div>
+        <div id="selectPage">
+            <iframe name="page" src="html/download.html"></iframe>
+        </div>
+        <div id="bottombar">
+            <p>Moa v.1.0.0</p>
+            <a href="#">이용 안내</p>
+        </div>
+    </div>
+</body>
+</html>
