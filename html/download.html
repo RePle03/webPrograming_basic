@@ -7,41 +7,12 @@
     <title>다운로드</title>
 
     <link rel="stylesheet" href="../css/iframe.css">
+    <link rel="stylesheet" href="../css/iframe_DC.css">
     <style>
-        .urlBox{
-            display: flex;
-            flex-direction: column;
-            border: 1px solid #DDDDDD;
-            border-radius: 10px;
-            padding: 2.5vh 2.5vw 1.5vh 2.5vw;
-            gap: 2vh;
-        }
-        .urlTitle{
-            font-size: 1.5vw;
-            font-weight: bold;
-        }
-        .inputBox{
-            display: flex;
-            gap: 0.5vw;
-        }
-        .inputBox input{
-            flex-grow: 1;
-            border: 1px solid #DDDDDD;
-            border-radius: 5px;
-            padding: 1vw;
-        }
         .inputBox button{
             border: none;
             padding: 0 2vw;
             font-weight: bold;
-        }
-        .resetBox{
-            display: flex;
-            justify-content: flex-end;
-        }
-        .resetBox button{
-            background-color: transparent;
-            border: none;
         }
        
         .saveFormatBox{
@@ -53,25 +24,7 @@
             gap: 2vh;
             margin-top: 2vh;
         }
-        .selectBox{
-            display: flex;
-            gap: 1vw;
-            flex-direction: row;
-            margin-top: 2vh;
-        }
-        .selectItem{
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-            gap: 1vh;
-        }
-        .selectItem label{
-            color: grey;
-        }
-        .selectItem select{
-            border: solid 1px #DDDDDD;
-            border-radius: 5px;
-        }
+
         .downloadBox{
             display: flex;
             justify-content: flex-end;
@@ -84,18 +37,14 @@
             font-weight: bold;
             font-size: 1.2vw
         }
-        hr {
-            border: none;
-            border-top: 1px solid rgba(0, 0, 0, 0.06);
-            margin: 2vh 0vw;
-        }
+        
     </style>
 </head>
 <body id="container">
     <p id="p2">원하는 영상의 URL을 복사하세요.</p>
     
-    <form class="urlBox">
-        <p class="urlTitle">
+    <form class="Box">
+        <p class="boxTitle">
             <i class="fa-brands fa-youtube"></i>
             유튜브 링크
         </p>
@@ -113,7 +62,7 @@
         </div>
         <hr>
         <div class="formatBox">
-            <p class="urlTitle">
+            <p class="boxTitle">
                 <i class="fa-solid fa-file-arrow-down"></i>
                 저장
             </p>
