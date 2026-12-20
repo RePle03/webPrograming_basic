@@ -1,11 +1,101 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script src="https://kit.fontawesome.com/765e2833ce.js" crossorigin="anonymous"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>설정</title>
+
+    <link rel="stylesheet" href="../css/iframe.css">
+    <link rel="stylesheet" href="../css/iframe_DCS.css">
+    <style>
+        .profileContent{
+            display: flex;
+            align-items:end;
+            gap: 1.5vw;
+            font-size: 4.5vw;
+                        
+        }
+        .profileIcon{
+            font-size: 6vh;
+            color: grey;
+        }
+        .profileId{
+            font-weight: bold;
+            font-size: 2vw;
+        }
+        .settingItem{
+            display: flex;
+            align-items: center;
+        }
+        .settingItem label{
+            width: 10vw;
+            color: grey;
+        }
+        .settingItem select{
+            width: 20vw;
+            border: 1px solid #DDDDDD;
+            border-radius: 5px;
+            padding: 1vh 1vw;
+        }
+        .submitBox{
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 2.5vh;
+        }
+        .submitBox button{
+            border: 1px solid #DDBBDD;
+            border-radius: 5px;
+            padding: 1vh 2vw;
+            font-weight: bold;
+            font-size: 1.2vw;
+        }
+        .profileContent button{
+            border: 1px solid #DDBBDD;
+            border-radius: 5px;
+            padding: 1vh 2vw;
+            font-size: 1.5vh; font-weight: bold;
+            margin-left:auto;
+        }
+
+    </style>
 </head>
-<body>
-    
+<body id="container">
+    <p id="p2">작업 환경을 세팅하세요.</p>
+
+    <div class="Box">
+        <p class="boxTitle">
+            <i class="fa-solid fa-user"></i>
+            프로필
+        </p> 
+
+        <div class="profileContent">
+            <i class="fa-solid fa-circle-user profileIcon"></i>
+            <p class="profileId">sh1234@a.ut.ac.kr</p>
+            <button type="button">
+                로그아웃
+            </button>
+        </div>
+        <hr>
+        
+        <p class="boxTitle">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+            일반 설정
+        </p>
+        <div class="settingItem">
+            <label for="theme">테마</label>
+            <select id="theme" name="theme">
+                <option value="light">라이트</option>
+                <option value="dark">다크</option>
+                <option value="system">시스템 설정</option>
+            </select>
+        </div>
+        
+        <div class="submitBox">
+            <button type="button">
+                저장
+            </button>
+        </div>
+    </div>
 </body>
 </html>

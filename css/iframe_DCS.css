@@ -10,6 +10,9 @@
     font-size: 1.5vw;
     font-weight: bold;
 }
+.boxTitle svg{
+    color: #368C85;
+}
 .inputBox{
     display: flex;
     gap: 0.5vw;

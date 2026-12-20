@@ -3,9 +3,260 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <script src="https://kit.fontawesome.com/765e2833ce.js" crossorigin="anonymous"></script>
+    <title>작업 기록</title>
+
+    <link rel="stylesheet" href="../css/iframe.css">
+    <style>
+        .countBox{
+            display:flex;
+            gap: 1vw;
+        }
+        .countItem{
+            flex-grow: 1;
+            border: 1px solid #DDDDDD;
+            border-radius: 10px;
+            padding: 2vh 2.5vw;
+        }
+        .countTitle{
+            color: grey;
+        }
+        .countNumber{
+            font-size: 2.5vw;
+            font-weight: bold;
+        }
+
+        .searchBox{
+            display:flex;
+            gap: 1vw;
+            margin-top: 3vh;
+        }
+        .searchBox input{
+            flex-grow: 1;
+            border: 1px solid #DDDDDD;
+            border-radius: 5px;
+            padding: 1vw;
+        }
+        .searchBox select{
+            border: 1px solid #DDDDDD;
+            border-radius: 5px;
+            padding: 0 1vw;
+        }
+        .searchBox button{
+            border: 1px solid #DDDDDD;
+            border-radius: 5px;
+            padding: 0 1vw;
+            color: red;
+            background-color: rgba(128, 30, 30, 0.1);
+        }
+
+        .taskList{
+            display: flex;
+            flex-direction: column;
+            gap: 1.5vh;
+            margin-top: 3vh;
+        }
+        .taskCard{
+            border: 1px solid #DDDDDD;
+            border-radius: 10px;
+        }
+        .taskSummary{
+            display: flex;
+            align-items: center;
+            gap: 1vw;
+            padding: 2vh 2.5vw;
+        }
+        .taskInfo{
+            flex-grow: 1;
+        }
+        .taskTitle{
+            font-weight: bold;
+        }
+        .taskDescription{
+            color: grey;
+        }
+
+        .completed{
+            padding: 0.5vh 1vw;
+            color: green; 
+            background-color: rgba(30, 128, 30, 0.1);
+        }
+        .running{
+            padding: 0.5vh 1vw;
+            color: black; 
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+        .waiting{
+            padding: 0.5vh 1vw;
+            color: orange; 
+            background-color: rgba(128, 128, 30, 0.1);
+        }
+        .failed{
+            padding: 0.5vh 1vw;
+            color: red; 
+            background-color: rgba(128, 30, 30, 0.1);
+        }
+        .arrow{
+            color: green;
+        }
+        .taskCard[open] .arrow{
+            transform: rotate(180deg);
+        }
+        .taskDetail{
+            border-top: 1px solid #DDDDDD;
+            display: flex;
+            flex-direction: column;
+            gap: 1vh;
+            padding: 3vh 2.8vw;
+            font-weight: bold;
+        }
+        .taskButtonBox{
+            display:flex;
+            justify-content: flex-end;
+            gap: 1vw;
+        }
+        .taskButtonBox button{
+            border: 1px solid #DDDDDD;
+            border-radius: 5px;
+            padding: 0.5vh 1vw;
+            
+        }
+        .taskDetail progress {
+            width: 100%;
+            accent-color: green;
+        }
+
+    </style>
 </head>
-<body>
-    
+<body id="container">
+    <p id="p2">이전 작업의 로그를 확인할 수 있습니다.</p>
+    <div class="countBox">
+        <div class="countItem">
+            <p class="countTitle">완료한 작업</p>
+            <p class="countNumber">12건</p>
+        </div>
+        <div class="countItem">
+            <p class="countTitle">진행/대기 중인 작업</p>
+            <p class="countNumber">3건</p>
+        </div>
+    </div>
+
+    <div class="searchBox">
+        <input type="search" placeholder="작업 검색">
+        
+        <select name="filter">
+            <option value="all">전체 작업</option>
+            <option value="completed">완료</option> <!--초-->
+            <option value="running">진행 중</option><!--검-->
+            <option value="waiting">대기 중</option><!--주-->
+            <option value="failed">실패</option>    <!--빨-->
+        </select>
+        
+        <button type="button">
+            모든 기록 지우기
+        </button>
+    </div>
+    <!--완료-->
+    <div class="taskList">  
+        <details class="taskCard">
+            <summary class="taskSummary">
+                <div class="taskInfo">
+                    <p class="taskTitle">여행 영상.mp4</p>
+                    <p class="taskDescription">영상 다운로드 2026.12.22</p>
+                </div>
+                <span class="completed">완료</span>
+                <span class="arrow">
+                    <i class="fa-solid fa-angle-down"></i>
+                </span>
+            </summary>
+
+            <div class="taskDetail">
+                <p>파일 형식: MP4</p>
+                <p>영상 코덱: H.264</p>
+                <p>오디오 코덱: AAC</p>
+                <p>파일 크기: 100MB</p>
+                <div class="taskButtonBox">
+                    <button type="button">파일 열기</button>
+                    <button type="button">기록 삭제</button>
+                </div>
+            </div>
+        </details>
+        <!--진행중-->
+        <details class="taskCard">
+            <summary class="taskSummary">
+                <div class="taskInfo">
+                    <p class="taskTitle">강의 영상.mp4</p>
+                    <p class="taskDescription">영상 다운로드 2026.12.21</p>
+                </div>
+
+                <span class="running">진행 중</span>
+
+                <span class="arrow">
+                    <i class="fa-solid fa-angle-down"></i>
+                </span>
+            </summary>
+
+            <div class="taskDetail">
+                <p>파일 형식: MP4</p>
+                <p>영상 코덱: H.264</p>
+                <p>오디오 코덱: AAC</p>
+                <p>진행률: 65%</p>
+                <progress value="65" max="100"></progress>
+
+                <div class="taskButtonBox">
+                    <button type="button">작업 취소</button>
+                </div>
+            </div>
+        </details>
+        <!--대기중-->
+        <details class="taskCard">
+            <summary class="taskSummary">
+                <div class="taskInfo">
+                    <p class="taskTitle">강의자료.pdf</p>
+                    <p class="taskDescription">문서 변환 2026.12.20</p>
+                </div>
+
+                <span class="waiting">대기 중</span>
+
+                <span class="arrow">
+                    <i class="fa-solid fa-angle-down"></i>
+                </span>
+            </summary>
+
+            <div class="taskDetail">
+                <p>원본 형식: DOCX</p>
+                <p>출력 형식: PDF</p>
+
+                <div class="taskButtonBox">
+                    <button type="button">작업 취소</button>
+                </div>
+            </div>
+        </details>
+        <!--실패-->
+        <details class="taskCard">
+            <summary class="taskSummary">
+                <div class="taskInfo">
+                    <p class="taskTitle">음악 영상.mp4</p>
+                    <p class="taskDescription">영상 다운로드 2026.12.19</p>
+                </div>
+
+                <span class="failed">실패</span>
+
+                <span class="arrow">
+                    <i class="fa-solid fa-angle-down"></i>
+                </span>
+            </summary>
+
+            <div class="taskDetail">
+                <p>파일 형식: MP4</p>
+                <p>실패 원인: '오류코드'</p>
+
+                <div class="taskButtonBox">
+                    <button type="button">재시도</button>
+                    <button type="button">기록 삭제</button>
+                </div>
+            </div>
+        </details>
+    </div>  
 </body>
 </html>
