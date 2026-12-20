@@ -1,97 +1,161 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://kit.fontawesome.com/765e2833ce.js" crossorigin="anonymous"></script>
     <title>다운로드</title>
+
+    <link rel="stylesheet" href="../css/iframe.css">
     <style>
-        * {
-            margin:0;
-            padding:0;
-            box-sizing: border-box;
-        }
-        Button{
-            cursor: pointer;
-            color:  green;
-        }
-        
-        #container{
+        .urlBox{
             display: flex;
-            width: 100%; height: 100%;
             flex-direction: column;
+            border: 1px solid #DDDDDD;
+            border-radius: 10px;
+            padding: 2.5vh 2.5vw 1.5vh 2.5vw;
+            gap: 2vh;
         }
-        #container #p1{
-            font-size: 2.5vw; color: black;
+        .urlTitle{
+            font-size: 1.5vw;
             font-weight: bold;
         }
-        #container #p2{
-            padding-bottom: 5vh;
-            font-size: 1.5vw; color: grey; 
-        }
-        #container fieldset{
+        .inputBox{
             display: flex;
-            flex-direction: column;
-            border-radius: 7px;
+            gap: 0.5vw;
         }
-        #container fieldset legend{
-            font-size: 2vw;  font-weight: bold;
-            padding: 0 1vw 1vh 1vw;
-            border: 1px solid grey;
-            border-radius: 7px;
-            margin-left: 1vw;
-            margin-bottom: 1vh;
-        } 
-        #container fieldset #span1{
-            display: flex;
-            justify-content: space-between;
-            gap: 0.5vh;
-            padding: 0 1vw 1.5vh 1vw;
-            position: relative;
-        }
-        .fGrow9{
-            flex-grow: 9;
-        }
-        .fGrow1{
+        .inputBox input{
             flex-grow: 1;
+            border: 1px solid #DDDDDD;
+            border-radius: 5px;
+            padding: 1vw;
         }
-        .btR{
-            margin-left: auto;
-            width: 10%;
-            padding: 1%
-        }
-        .btBg{
-            background-color: #E9F2B5;
-        }
-        .btNoneBorder{
+        .inputBox button{
             border: none;
+            padding: 0 2vw;
+            font-weight: bold;
         }
-        #container fieldset #span2{
+        .resetBox{
             display: flex;
             justify-content: flex-end;
-            padding-right: 2.5vw;
-            align-items: center;
+        }
+        .resetBox button{
+            background-color: transparent;
+            border: none;
+        }
+       
+        .saveFormatBox{
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #DDDDDD;
+            border-radius: 10px;
+            padding: 1.5vw;
+            gap: 2vh;
+            margin-top: 2vh;
+        }
+        .selectBox{
+            display: flex;
+            gap: 1vw;
+            flex-direction: row;
+            margin-top: 2vh;
+        }
+        .selectItem{
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            gap: 1vh;
+        }
+        .selectItem label{
+            color: grey;
+        }
+        .selectItem select{
+            border: solid 1px #DDDDDD;
+            border-radius: 5px;
+        }
+        .downloadBox{
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 2.5vh;
+        }
+        .downloadBox button{
+            border: 1px solid #DDBBDD;
+            border-radius: 5px;
+            padding: 1vh 2vw;
+            font-weight: bold;
+            font-size: 1.2vw
+        }
+        hr {
+            border: none;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            margin: 2vh 0vw;
         }
     </style>
 </head>
 <body id="container">
-    <p id="p1">다운로드</p>
-    <p id="p2">원하는 영상의 URL을 입력하세요.</p>
-    <fieldset>
-        <legend>유튜브 링크</legend>
-        
-        <span id="span1">
-            <input type="url" id="videoUrl" class="fGrow9" placeholder="URL 입력">
-            <button class="btR btBg" type="submit">입력</button>
-        </span>
-        <span id="span2">
-            <button class="btNoneBorder" type="reset">갱신</button>
-            <i class="fa-solid fa-clock-rotate-left"></i>
-        </span>
-        
-        
-        
-    </fieldset>
+    <p id="p2">원하는 영상의 URL을 복사하세요.</p>
     
+    <form class="urlBox">
+        <p class="urlTitle">
+            <i class="fa-brands fa-youtube"></i>
+            유튜브 링크
+        </p>
+   
+        <div class="inputBox">
+            <input type="url" id="videoUrl" name="videoUrl" placeholder="영상 URL을 입력하세요." required>
+            <button type="submit">입력</button>
+        </div>
+        
+        <div class="resetBox">
+            <button type="reset"> 
+                초기화
+                <i class="fa-solid fa-rotate-left"></i>
+            </button>
+        </div>
+        <hr>
+        <div class="formatBox">
+            <p class="urlTitle">
+                <i class="fa-solid fa-file-arrow-down"></i>
+                저장
+            </p>
+            <div class="selectBox">
+                <div class="selectItem">
+                    <label for="format">파일 형식</label>
+                    <select id="format" name="format">
+                        <option value="mp4">MP4</option>
+                        <option value="mkv">MKV</option>
+                        <option value="webm">WebM</option>
+                    </select>
+                </div>
+                <div class="selectItem">
+                    <label for="videoCodec">영상 코덱</label>
+                    <select id="videoCodec" name="videoCodec">
+                        <option value="auto">자동</option>
+                        <option value="h264">H.264</option>
+                        <option value="h265">H.265</option>
+                        <option value="av1">AV1</option>
+                    </select>
+                </div>
+                <div class="selectItem">
+                    <label for="audioCodec">오디오 코덱</label>
+                    <select id="audioCodec" name="audioCodec">
+                        <option value="auto">자동</option>
+                        <option value="aac">AAC</option>
+                        <option value="mp3">MP3</option>
+                        <option value="flac">FLAC</option>
+                    </select>
+                </div> 
+            </div>
+
+            <div class="downloadBox">
+                <button type="submit">
+                    <i class="fa-solid fa-download"></i>
+                    다운로드
+                </button>
+            </div>
+        </div>
+   </form>
+    
+
+
 </body>
 </html>

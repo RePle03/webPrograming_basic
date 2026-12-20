@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <script src="https://kit.fontawesome.com/765e2833ce.js" crossorigin="anonymous"></script>
@@ -47,17 +47,17 @@
             flex-direction: column;
             padding: 0 5vh;
         }
-        #container #topbar{
+        #container .topbar{
             display: flex;
             width: 100%; height: 8vh;
             border-bottom: solid 1px rgba(13, 148, 148, 0.3);
-            font-size: 2vh; color: grey;
+            font-size: 4vh; color: grey;
             align-items: center;
         }
-        #container #selectPage{
+        #container .selectPage{
             width: 100%; height: 85vh;
         }
-        #container #selectPage iframe{
+        #container .selectPage iframe{
             width: 100%; height: 100%;
             border: none;
         }
@@ -68,44 +68,74 @@
             font-size: 2vh; color: grey;
             justify-content: space-between;
         }
-
+        .page{
+            display: none;
+        }
+        .page:target{
+            display: block;
+        }
+        #container:not(:has(.page:target)) #download {
+           display: block;
+        }
     </style>
 </head>
 <body>
     <div id="sidebar">
-        <a href="/html/download.html" id="home" target>
+        <a href="#download" id="home">
             <i class="fa-solid fa-layer-group"></i>
             Moa
         </a>
         <p><b>기능 목록</b></p>
-        <a href="#">
+        <a href="#download">
             <i class="fa-solid fa-download"></i>
             다운로드
         </a>
-        <a href="#">
+        <a href="#convert">
             <i class="fa-regular fa-file"></i>
             문서 변환
         </a>
-        <a href="#">
+        <a href="#log">
             <i class="fa-solid fa-clock-rotate-left"></i>
             작업 기록
         </a>
-        <a href="#">
+        <a href="#setting">
             <i class="fa-solid fa-gear"></i>
             설정
         </a>
     </div>
     
     <div id="container">
-        <div id="topbar">
-            페이지명
+        <div id="download" class="page">
+            <div class="topbar">다운로드</div>
+            <div class="selectPage">
+                <iframe src="html/download.html"></iframe>
+            </div>
         </div>
-        <div id="selectPage">
-            <iframe name="page" src="html/download.html"></iframe>
+
+        <div id="convert" class="page">
+            <div class="topbar">문서 변환</div>
+            <div class="selectPage">
+                <iframe src="html/convert.html"></iframe>
+            </div>
         </div>
+
+        <div id="log" class="page">
+            <div class="topbar">작업 기록</div>
+            <div class="selectPage">
+                <iframe src="html/log.html"></iframe>
+            </div>
+        </div>
+
+        <div id="setting" class="page">
+            <div class="topbar">설정</div>
+            <div class="selectPage">
+                <iframe src="html/setting.html"></iframe>
+            </div>
+        </div>
+
         <div id="bottombar">
             <p>Moa v.1.0.0</p>
-            <a href="#">이용 안내</p>
+            <a href="#">이용 안내</a>
         </div>
     </div>
 </body>

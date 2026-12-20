@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/765e2833ce.js" crossorigin="anonymous"></script>
+    <title>문서변환</title>
+
+    <link rel="stylesheet" href="../css/iframe.css">
+    <style>
+        /* 이름 변경 */
+        .convertBox{
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #DDDDDD;
+            border-radius: 10px;
+            padding: 2.5vh 2.5vw 1.5vh 2.5vw;
+            gap: 2vh;
+        }
+        .boxTitle{
+            font-size: 1.5vw;
+            font-weight: bold;
+        }
+        .inputBox{
+            display: flex;
+            gap: 0.5vw;
+        }
+        .inputBox input{
+            flex-grow: 1;
+            border: 1px solid #DDDDDD;
+            border-radius: 5px;
+            padding: 1vw;
+        }
+        .inputBox input::file-selector-button{
+            border: none;
+            border-radius: 5px;
+            padding: 0.5vh 1vw;
+            margin-right: 1vw;
+            cursor: pointer;
+        }
+        .submitBox{
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 2.5vh;
+        }
+        .submitBox button{
+            border: 1px solid #DDBBDD;
+            border-radius: 5px;
+            padding: 1vh 2vw;
+            font-weight: bold;
+            font-size: 1.2vw
+        }
+        /* 이름 변경 끝 */
+
+        /* d와 동일 */
+        .resetBox{
+            display: flex;
+            justify-content: flex-end;
+        }
+        .resetBox button{
+            background-color: transparent;
+            border: none; 
+        }
+        
+        .selectBox{
+            display: flex;
+            gap: 1vw;
+            flex-direction: row;
+            margin-top: 2vh;
+        }
+        .selectItem{
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            gap: 1vh;
+        }
+        .selectItem label{
+            color: grey;
+        }
+        .selectItem select{
+            border: solid 1px #DDDDDD;
+            border-radius: 5px;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            margin: 2vh 0vw;
+        }
+        /* 여기까지 */
+
+    </style>
+
+
+</head>
+<body id="container">
+    <p id="p2">원하는 문서를 선택하세요.</p>
+    
+    <form class="convertBox" method="post" enctype="multipart/form-data">
+        <label class="boxTitle" for="document">
+            <i class="fa-solid fa-file-import"></i>
+            문서 선택
+        </label>
+        <div class="inputBox">
+            <input type="file" id="document" name="document" accept=".pdf,.docx,.pptx,.xlsx,.txt,.html" required>
+        </div>
+        <div class="resetBox">
+            <button type="reset">
+                초기화
+                <i class="fa-solid fa-rotate-left"></i>
+            </button>
+        </div>
+        <hr>
+        <div class=formatBox>
+            <p class="boxTitle">
+                <i class="fa-solid fa-file-circle-question"></i>
+                확장자 선택
+            </p>
+            <div class="selecBox">
+                <div class="selectItem">
+                    <label for="format">출력 형식</label>
+
+                    <select id="format" name="format">
+                        <option value="pdf">PDF</option>
+                        <option value="docx">DOCX</option>
+                        <option value="pptx">PPTX</option>
+                        <option value="xlsx">XLSX</option>
+                        <option value="txt">TXT</option>
+                        <option value="html">HTML</option>
+                    </select>
+                </div>
+            </div>
+            <div class="submitBox">
+                <button type="submit">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    문서 변환
+                </button>
+            </div>
+    </form>
+</body>
+</html>

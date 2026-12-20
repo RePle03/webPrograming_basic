@@ -1,0 +1,28 @@
+* {
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+body {
+    font-size: 1.2vw;
+}
+input, button, select{
+    font-size: inherit;
+}
+button{
+    cursor: pointer;
+    color:  green;
+}
+#container{
+    display: flex;
+    width: 100%; height: 100%;
+    flex-direction: column;
+}
+#container #p1{
+    font-size: 2.5vw; color: black;
+    font-weight: bold;
+}
+#container #p2{
+    padding-bottom: 5vh;
+    font-size: 1.5vw; color: grey; 
+}
